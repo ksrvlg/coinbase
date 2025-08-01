@@ -3,116 +3,542 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Start Crypto on Coinbase</title>
+  <title>Coinbase Support Help &amp; Guide</title>
   <style>
+    :root {
+      --bg:#f5f8fa;
+      --card:#ffffff;
+      --radius:10px;
+      --shadow:0 20px 60px rgba(31,45,69,0.08);
+      --primary:#0d47a1;
+      --accent:#2563eb;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;
+      color:#1f2d45;
+    }
+    * {box-sizing:border-box;}
     body {
       margin:0;
-      font-family: system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;
-      background:#f0f4f9;
-      color:#1f2d45;
+      background: var(--bg);
+      line-height:1.45;
+      padding-bottom: 80px; /* space for bottom bar */
+      -webkit-font-smoothing:antialiased;
+    }
+    a {color:inherit;}
+    header {
+      background: var(--primary);
+      color:#fff;
+      padding:14px 20px;
       display:flex;
-      flex-direction:column;
-      min-height:100vh;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+      position:sticky;
+      top:0;
+      z-index:10;
     }
-    .wrapper {
-      max-width: 600px;
-      margin: auto;
-      padding: 20px;
-      width:100%;
-      box-sizing:border-box;
+    .logo {
+      font-weight:700;
+      font-size:1.25rem;
+      flex:1 1 auto;
     }
-    .card {
-      background:#fff;
-      border-radius:12px;
-      padding:24px;
-      box-shadow:0 20px 60px rgba(31,45,69,0.08);
+    nav {
+      display:flex;
+      gap:16px;
+      flex:2 1 auto;
+      flex-wrap:wrap;
+      justify-content:flex-end;
     }
-    h1 {
-      font-size:26px;
-      margin:0 0 8px;
-    }
-    p {
-      margin:8px 0 16px;
-      line-height:1.4;
-    }
-    .cta-button {
-      display:block;
-      background:#0052ff;
+    nav a {
       color:#fff;
       text-decoration:none;
-      padding:16px;
-      text-align:center;
-      font-weight:700;
-      border-radius:8px;
-      font-size:18px;
-      margin:12px 0;
-    }
-    .small {
-      font-size:12px;
-      color:#555;
-    }
-    .features {
-      display:flex;
-      flex-direction:column;
-      gap:12px;
-      margin:20px 0;
-    }
-    .feature {
-      background:#eef5ff;
-      padding:12px 14px;
-      border-radius:8px;
+      font-weight:600;
+      padding:6px 10px;
+      border-radius:6px;
+      transition:background .2s;
       font-size:14px;
     }
-    .disclosure {
-      background:#fff8e6;
-      border:1px solid #ffdfb5;
-      padding:10px 14px;
-      border-radius:6px;
-      font-size:12px;
-      margin-top:12px;
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
     }
-    footer {
-      margin-top:24px;
-      font-size:11px;
+    .btn-contact {
+      background:#ffc107;
+      color:#1f2d45;
+      padding:10px 16px;
+      border-radius:6px;
+      font-weight:600;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:14px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 24px 16px 80px;
+    }
+    .hero {
+      background: #fff;
+      padding: 28px 24px;
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      margin-top:16px;
+    }
+    h1 {
+      margin:0;
+      font-size:32px;
+      line-height:1.1;
+    }
+    .badge {
+      display:inline-block;
+      background:#e8f1ff;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:600;
+      margin-right:8px;
+    }
+    .columns {
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:24px;
+      margin-top:32px;
+    }
+    .card {
+      background: var(--card);
+      padding:22px;
+      border-radius:12px;
+      box-shadow: var(--shadow);
+      margin-bottom:24px;
+    }
+    .section-title {
+      margin-top:0;
+      font-size:22px;
+    }
+    .faq {
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+    .faq li {
+      margin-bottom:12px;
+    }
+    .small {
+      font-size:13px;
+      color:#555;
+    }
+    .support-steps {
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .step {
+      background:#eef5ff;
+      padding:16px;
+      border-radius:8px;
+      position:relative;
+    }
+    .step-number {
+      position:absolute;
+      top:12px;
+      left:12px;
+      background: var(--primary);
+      color:#fff;
+      width:28px;
+      height:28px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:14px;
+      font-weight:700;
+    }
+    .footer {
       text-align:center;
-      color:#777;
+      font-size:12px;
+      color:#666;
+      margin-top:60px;
+      padding:20px 8px;
+    }
+    a.external {
+      color: var(--primary);
+      text-decoration:none;
+      font-weight:600;
+    }
+    .help-sidebar {
+      position:sticky;
+      top:100px;
+    }
+    .support-box {
+      background:#fff;
+      padding:16px;
+      border-radius:8px;
+      margin-bottom:16px;
+      box-shadow:0 12px 32px rgba(31,45,69,0.06);
+    }
+    .contact-info {
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .tollfree {
+      font-size:18px;
+      font-weight:700;
+      background:#e3f2fd;
+      padding:10px;
+      border-radius:6px;
+      display:inline-block;
+      margin-top:4px;
+    }
+    .badge-small {
+      background:#cfe8ff;
+      padding:4px 10px;
+      border-radius:6px;
+      font-size:11px;
+      display:inline-block;
+      margin-right:6px;
+    }
+
+    /* Centered blue contact box clickable */
+    .mid-contact {
+      background: linear-gradient(135deg,#1e3a8a,#2563eb);
+      color:#fff;
+      border-radius:12px;
+      padding:24px;
+      margin:40px auto;
+      max-width:880px;
+      box-shadow:0 30px 80px rgba(37,99,235,0.25);
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .mid-contact-inner {
+      flex:1 1 100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+    }
+    .contact-button {
+      background:#fff;
+      color:#1e3a8a;
+      padding:16px 28px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-block;
+      font-size:18px;
+      margin-top:6px;
+      box-shadow:0 12px 36px rgba(255,255,255,0.35);
+    }
+    .mid-number {
+      font-size:24px;
+      font-weight:700;
+      margin:4px 0;
+    }
+    .disclaimer-footer {
+      background:#fff8e6;
+      border:1px solid #ffd8a8;
+      padding:14px 16px;
+      border-radius:6px;
+      margin:16px auto 8px;
+      max-width:920px;
+      font-size:12px;
+      color:#444;
+      line-height:1.3;
+    }
+
+    /* Sticky full-width bottom call bar */
+    .call-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg,#2563eb,#1e3a8a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      gap: 16px;
+      font-size: 16px;
+      z-index: 100;
+      flex-wrap: wrap;
+      box-shadow: 0 -4px 30px rgba(0,0,0,0.15);
+    }
+    .call-bar .info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex:1 1 auto;
+      min-width: 200px;
+    }
+    .call-bar .info .label {
+      font-weight:700;
+      margin-right:6px;
+    }
+    .call-bar .number {
+      font-size:18px;
+      font-weight:700;
+      background: rgba(255,255,255,0.1);
+      padding:8px 12px;
+      border-radius:6px;
+      display:inline-block;
+    }
+    .call-bar .cta {
+      flex:0 0 auto;
+    }
+    .call-now-btn {
+      background: #fff;
+      color: #1e3a8a;
+      padding: 14px 26px;
+      border-radius:8px;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-block;
+      font-size:16px;
+      box-shadow:0 12px 36px rgba(255,255,255,0.35);
+    }
+
+    @media (max-width: 1024px) {
+      .columns {
+        grid-template-columns:1fr;
+      }
+      .mid-contact {
+        flex-direction:column;
+        padding:20px;
+      }
+      .hero h1 {
+        font-size:28px;
+      }
+      header {
+        padding:12px 16px;
+      }
+      .btn-contact {
+        padding:8px 12px;
+        font-size:13px;
+      }
+      nav {
+        justify-content:center;
+        gap:10px;
+      }
+      .call-bar {
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+      }
+      .call-bar .info {
+        justify-content: center;
+      }
+      .call-now-btn {
+        width:100%;
+        text-align:center;
+      }
+    }
+    @media (max-width: 600px) {
+      .hero {
+        padding:20px;
+      }
+      h1 {
+        font-size:24px;
+      }
+      .mid-number {
+        font-size:20px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <div class="card">
-      <h1>Trade Crypto Securely on Coinbase</h1>
-      <p>Join Coinbase—the regulated, trusted U.S. crypto exchange. Sign up through this link to get started quickly and access any available bonuses.</p>
+  <header>
+    <div class="logo">Crypto Helpdesk Guide</div>
+    <nav aria-label="Main navigation">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#common-issues">Common Issues</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+    <a class="btn-contact" href="tel:+18037624570">Contact Us: +1-803-762-4570</a>
+  </header>
 
-      <a class="cta-button" href="YOUR_COINBASE_AFFILIATE_LINK?utm_source=google&utm_medium=ppc&utm_campaign=coinbase_us_affiliate" target="_blank" rel="noopener">
-        Create Your Coinbase Account
-      </a>
-
-      <div class="small">
-        By clicking the button you’ll be taken to Coinbase. I may earn a commission if you sign up and trade via this link. Cryptocurrency is volatile; you can lose money. See Coinbase’s terms on their site.
+  <div class="container">
+    <div class="hero">
+      <div>
+        <span class="badge">Independent Guide</span>
+        <span class="badge">Not Affiliated with Coinbase</span>
       </div>
+      <h1>Coinbase Support Help &amp; Troubleshooting</h1>
+      <p class="lead">Step-by-step instructions to resolve account issues, login problems, KYC/verification delays, withdrawals, and more. This is an independent resource; all actual account actions happen on Coinbase.com.</p>
+    </div>
 
-      <div class="features">
-        <div class="feature">
-          <strong>Licensed & Regulated:</strong> Coinbase is compliant with U.S. regulatory standards and trusted by millions. 
-        </div>
-        <div class="feature">
-          <strong>Easy Onboarding:</strong> Fast KYC/identity verification. 
-        </div>
-        <div class="feature">
-          <strong>Secure Storage:</strong> Industry-standard custody and protections. 
-        </div>
-      </div>
-
-      <div class="disclosure">
-        <strong>Disclosure:</strong> I may receive a commission from Coinbase if you sign up and trade using the above link. This is not investment advice. Crypto carries risk. 
+    <div class="mid-contact" onclick="location.href='tel:+18037624570'" aria-label="Call support">
+      <div class="mid-contact-inner">
+        <div class="mid-number">Toll-Free: <a href="tel:+18037624570" style="color:#fff; text-decoration:none;">+1-803-762-4570</a></div>
+        <div>Contact Us</div>
+        <a class="contact-button" href="tel:+18037624570">Call Now</a>
       </div>
     </div>
 
-    <footer>
-      All trades and accounts are on Coinbase.com. You are being referred; I am not Coinbase. 
-    </footer>
+    <div class="columns">
+      <div>
+        <div class="card" id="how-it-works">
+          <h2 class="section-title">How to Get Help with Coinbase</h2>
+          <div class="support-steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div style="margin-left:48px;">
+                <strong>Visit Coinbase Support:</strong> Go to the official Coinbase support page on <a class="external" href="https://www.coinbase.com/support" target="_blank" rel="noopener">coinbase.com/support</a>. Always check the URL to avoid phishing. 
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div style="margin-left:48px;">
+                <strong>Search Your Issue:</strong> Use the search box for topics like “verification,” “login,” or “withdrawal.” Many common problems have published articles.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div style="margin-left:48px;">
+                <strong>Submit a Ticket:</strong> If the article doesn’t help, scroll down to the bottom of the relevant help article and click “Contact support” to open a case. Provide clear details, screenshots, and any error codes.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">4</div>
+              <div style="margin-left:48px;">
+                <strong>Verify Identity:</strong> For KYC issues, upload the required documents (ID, selfie) exactly as specified. Ensure lighting is good and images are not blurred.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">5</div>
+              <div style="margin-left:48px;">
+                <strong>Follow Up:</strong> Use the support case thread to respond to any additional requests. Avoid opening duplicate tickets; it slows resolution.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="common-issues">
+          <h2 class="section-title">Common Problems &amp; Quick Fixes</h2>
+          <ul class="faq">
+            <li>
+              <strong>Login Issues:</strong> Clear browser cache, ensure 2FA device is synced, or use recovery codes. If blocked, submit a support ticket with exact error text.
+            </li>
+            <li>
+              <strong>Verification Stuck:</strong> Check document quality, re-upload with good lighting, and ensure your ID country is supported. Wait 24–48 hours before re-submitting.
+            </li>
+            <li>
+              <strong>Withdrawal Delays:</strong> Confirm destination address, review any required identity prompts, and check email for holds or security flags.
+            </li>
+            <li>
+              <strong>Account Locked / Frozen:</strong> Use the support ticket system; do not share passwords. Provide requested identity proofs and explain recent account activity clearly.
+            </li>
+            <li>
+              <strong>Missing Deposit:</strong> Verify transaction ID, network used, and wait for required confirmations. Provide blockchain proof if asked in the support case.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card" id="faq">
+          <h2 class="section-title">FAQ</h2>
+          <ul class="faq">
+            <li>
+              <strong>Is this official Coinbase support?</strong> No. This is an independent help guide. All actual support interactions happen on Coinbase.com. 
+            </li>
+            <li>
+              <strong>How long does verification take?</strong> Typically 24–72 hours, depending on volume. If it’s longer, check that your documents meet requirements before submitting again.
+            </li>
+            <li>
+              <strong>Can I call Coinbase?</strong> Coinbase primarily handles support via its ticket system; phone support is limited. Always use the link on their official help site. Beware of fake phone numbers claiming to be Coinbase.
+            </li>
+            <li>
+              <strong>What should I include in a support ticket?</strong> Clear description, screenshots, exact error messages, and any relevant transaction IDs or ID document details.
+            </li>
+            <li>
+              <strong>How do I avoid phishing?</strong> Always verify the URL is <code>coinbase.com</code>, never give your password or 2FA codes, and enable security features like 2FA and alerts.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="help-sidebar">
+        <div class="support-box" id="contact">
+          <h3>Contact &amp; Help</h3>
+          <div class="contact-info">
+            <div><span class="badge-small">Toll-Free</span> <a class="tollfree" href="tel:+18037624570">+1-803-762-4570</a></div>
+            <div class="small">Independent support guide. This number is for general help; final account actions must be done on Coinbase.com. Do not share passwords.</div>
+          </div>
+        </div>
+        <div class="support-box">
+          <h4>Quick Links</h4>
+          <ul style="padding-left:16px; margin:0;">
+            <li><a class="external" href="https://www.coinbase.com/support" target="_blank" rel="noopener">Official Coinbase Help</a></li>
+            <li><a class="external" href="https://www.coinbase.com/verify" target="_blank" rel="noopener">Verification Info</a></li>
+            <li><a class="external" href="https://help.coinbase.com/en/" target="_blank" rel="noopener">Help Center Home</a></li>
+          </ul>
+        </div>
+        <div class="support-box">
+          <h4>Safety Tip</h4>
+          <div class="notice" style="background:#fff8e6; padding:10px; border-left:4px solid #ffa000; border-radius:6px;">
+            Always double-check URLs. Coinbase will never ask for your password in unsolicited messages. Report phishing to Coinbase directly. 
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="disclaimer-footer">
+    <strong>Disclaimer:</strong> This site is <strong>not affiliated</strong> with or endorsed by Coinbase, Inc. It provides independent guidance on how to contact and navigate Coinbase’s official support channels. Always verify you are on <code>coinbase.com</code> and beware of phishing. Cryptocurrency is volatile; follow official instructions carefully. All trademarks are the property of their respective owners.
+  </div>
+
+  <div class="footer">
+    <div>© 2025 Independent Coinbase Help Guide.</div>
+    <div>Users are advised to proceed to official Coinbase.com for actual account actions.</div>
+  </div>
+
+  <!-- Sticky call bar at bottom -->
+  <div class="call-bar" aria-label="Call support bar">
+    <div class="info">
+      <div class="label">Toll-Free Support:</div>
+      <div class="number"><a href="tel:+18037624570" style="color:#fff; text-decoration:none;">+1-803-762-4570</a></div>
+    </div>
+    <div class="cta">
+      <a class="call-now-btn" href="tel:+18037624570">Call Now</a>
+    </div>
   </div>
 </body>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VCBLXTQNVQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-VCBLXTQNVQ');
+</script>
+  <!-- Default Statcounter code for social security
+https://quizonline.pages.dev/ -->
+<script type="text/javascript">
+var sc_project=13151168; 
+var sc_invisible=1; 
+var sc_security="aa8565b7"; 
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics"
+href="https://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="https://c.statcounter.com/13151168/0/aa8565b7/1/"
+alt="Web Analytics"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
 </html>
